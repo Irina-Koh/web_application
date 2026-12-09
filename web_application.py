@@ -6,10 +6,12 @@ serverPort = 8080
 
 HTML_FILE_PATH = "contacts.html"
 
+
 class MyServer(BaseHTTPRequestHandler):
     """
     Класс для обработки входящих HTTP-запросов.
     """
+
     def do_GET(self):
         """Обработка GET-запросов."""
         with open(HTML_FILE_PATH, "rb") as file:
@@ -22,18 +24,19 @@ class MyServer(BaseHTTPRequestHandler):
     def do_POST(self):
         """Обработка POST-запросов."""
         # Получаем длину тела запроса, если заголовок есть
-        content_length = self.headers.get('Content-Length')
+        content_length = self.headers.get("Content-Length")
         if content_length:
             body = self.rfile.read(int(content_length))
-            print("Получено тело POST:", body.decode('utf-8'))
+            print("Получено тело POST:", body.decode("utf-8"))
         else:
-            body = b''
+            body = b""
             print("POST-запрос без тела (Content-Length не указан)")
 
         self.send_response(200)
         self.send_header("Content-type", "text/plain")
         self.end_headers()
         self.wfile.write(bytes("POST-запрос обработан", "utf-8"))
+
 
 if __name__ == "__main__":
     webServer = HTTPServer((hostName, serverPort), MyServer)
